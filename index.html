@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Bergabung ke Grup WhatsApp | Payaa AI</title>
+    <!-- Font Awesome 6 (gratis) untuk ikon animasi -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Font: Poppins modern & clean -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none; /* mencegah seleksi teks berlebih, tapi tetap nyaman */
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(145deg, #0b2b1f 0%, #0a3b2a 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* latar belakang animasi gelembung / partikel abstrak */
+        .bg-bubble {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .bubble {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            backdrop-filter: blur(2px);
+            animation: floatBubble 12s infinite ease-in-out;
+            bottom: -100px;
+        }
+
+        @keyframes floatBubble {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.6;
+            }
+            80% {
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateY(-110vh) translateX(40px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* card utama */
+        .card {
+            position: relative;
+            z-index: 10;
+            max-width: 550px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(2px);
+            border-radius: 48px;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.3), 0 10px 25px rgba(0, 0, 0, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+            overflow: hidden;
+            transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            animation: fadeUp 0.7s ease-out;
+        }
+
+        .card:hover {
+            transform: scale(1.01) translateY(-5px);
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* header gradasi whatsapp */
+        .header-wa {
+            background: linear-gradient(135deg, #075e54, #128c7e);
+            padding: 1.8rem 1.5rem;
+            text-align: center;
+            color: white;
+        }
+
+        .wa-icon {
+            font-size: 4rem;
+            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.2));
+            animation: pulseIcon 1.8s infinite;
+        }
+
+        @keyframes pulseIcon {
+            0% {
+                transform: scale(1);
+                text-shadow: 0 0 0 rgba(255, 255, 255, 0);
+            }
+            50% {
+                transform: scale(1.08);
+                text-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
+            }
+            100% {
+                transform: scale(1);
+                text-shadow: 0 0 0 rgba(255, 255, 255, 0);
+            }
+        }
+
+        .header-wa h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            margin-top: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .header-wa p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: 0.35rem;
+            font-weight: 400;
+        }
+
+        /* konten utama */
+        .content {
+            padding: 2rem 1.8rem 2rem 1.8rem;
+            background: #ffffff;
+        }
+
+        .info-group {
+            background: #f0f9f4;
+            border-radius: 28px;
+            padding: 1.2rem 1rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            border: 1px solid #c8f0dd;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.02);
+        }
+
+        .group-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: #25D36610;
+            padding: 8px 20px;
+            border-radius: 60px;
+            margin-bottom: 0.8rem;
+            backdrop-filter: blur(2px);
+        }
+
+        .group-badge i {
+            font-size: 1.4rem;
+            color: #25D366;
+        }
+
+        .group-badge span {
+            font-weight: 600;
+            color: #075e54;
+            font-size: 0.9rem;
+            letter-spacing: 0.3px;
+        }
+
+        .info-group h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #1f2e2a;
+            margin-bottom: 0.3rem;
+        }
+
+        .info-group p {
+            color: #4a6a5e;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* link preview area */
+        .link-preview {
+            background: #fafcfb;
+            border-radius: 40px;
+            padding: 0.9rem 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 2rem;
+            border: 1px solid #cceedd;
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s;
+        }
+
+        .link-url {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #eef7f1;
+            padding: 0.4rem 1rem;
+            border-radius: 60px;
+            flex: 2;
+            overflow: hidden;
+        }
+
+        .link-url i {
+            font-size: 1.2rem;
+            color: #128C7E;
+        }
+
+        .link-url span {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #2b5b4c;
+            word-break: break-all;
+            font-family: monospace;
+        }
+
+        .copy-btn {
+            background: white;
+            border: 1px solid #b9dfce;
+            border-radius: 60px;
+            padding: 0.5rem 1.1rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #128C7E;
+            cursor: pointer;
+            transition: all 0.25s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .copy-btn:hover {
+            background: #128C7E;
+            color: white;
+            border-color: #128C7E;
+            transform: scale(0.97);
+        }
+
+        /* tombol utama */
+        .btn-wa {
+            display: block;
+            width: 100%;
+            background: linear-gradient(95deg, #25D366, #128C7E);
+            border: none;
+            padding: 1rem;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: white;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 12px 20px -8px rgba(37, 211, 102, 0.4);
+            margin-bottom: 1.25rem;
+            text-align: center;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-wa i {
+            font-size: 1.6rem;
+            transition: transform 0.2s;
+        }
+
+        .btn-wa:hover {
+            background: linear-gradient(95deg, #20b859, #0f6b5e);
+            transform: translateY(-3px);
+            box-shadow: 0 22px 28px -12px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-wa:active {
+            transform: translateY(2px);
+        }
+
+        /* pesan peringatan / animasi */
+        .toast-msg {
+            background: #1e2f2a;
+            color: #e0ffe8;
+            padding: 12px 16px;
+            border-radius: 80px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-align: center;
+            margin-top: 15px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+
+        .toast-msg.show {
+            opacity: 1;
+        }
+
+        /* footer developer */
+        .developer {
+            text-align: center;
+            padding: 1rem 1rem 1.8rem;
+            background: white;
+            border-top: 1px solid #e2f0ea;
+            font-size: 0.75rem;
+            color: #68877a;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        .developer a {
+            text-decoration: none;
+            color: #128C7E;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .developer a:hover {
+            color: #075e54;
+            text-decoration: underline;
+        }
+
+        /* animasi getar/ ripple pada klik */
+        .ripple-effect {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ripple-effect:after {
+            content: "";
+            display: block;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            background-image: radial-gradient(circle, #fff 10%, transparent 10.01%);
+            background-repeat: no-repeat;
+            background-position: 50%;
+            transform: scale(10, 10);
+            opacity: 0;
+            transition: transform .3s, opacity .5s;
+        }
+
+        .ripple-effect:active:after {
+            transform: scale(0, 0);
+            opacity: 0.3;
+            transition: 0s;
+        }
+
+        /* responsif */
+        @media (max-width: 480px) {
+            .card {
+                border-radius: 36px;
+            }
+            .header-wa h1 {
+                font-size: 1.5rem;
+            }
+            .btn-wa {
+                font-size: 1.1rem;
+                padding: 0.8rem;
+            }
+            .content {
+                padding: 1.5rem;
+            }
+            .link-preview {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .copy-btn {
+                justify-content: center;
+            }
+        }
+
+        /* animasi loading buat tombol redirect (opsional fake) */
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background bubble animasi -->
+    <div class="bg-bubble" id="bubbleContainer"></div>
+
+    <div class="card">
+        <div class="header-wa">
+            <i class="fab fa-whatsapp wa-icon"></i>
+            <h1>WhatsApp Group</h1>
+            <p>Komunitas eksklusif · berbagi inspirasi</p>
+        </div>
+
+        <div class="content">
+            <div class="info-group">
+                <div class="group-badge">
+                    <i class="fas fa-users"></i>
+                    <span>Grup Aktif · Private</span>
+                </div>
+                <h3>✨ Payaa AI Community ✨</h3>
+                <p>Diskusi seru, update teknologi, dan networking</p>
+            </div>
+
+            <!-- Link preview dengan copy -->
+            <div class="link-preview">
+                <div class="link-url">
+                    <i class="fas fa-link"></i>
+                    <span id="groupLinkText">https://chat.whatsapp.com/GtaPh27woHX45ChDhYye5N</span>
+                </div>
+                <button class="copy-btn" id="copyLinkBtn">
+                    <i class="far fa-copy"></i> Salin tautan
+                </button>
+            </div>
+
+            <!-- Tombol utama menuju grup WhatsApp -->
+            <a href="https://chat.whatsapp.com/GtaPh27woHX45ChDhYye5N" target="_blank" rel="noopener noreferrer" id="joinButton" class="btn-wa ripple-effect">
+                <i class="fab fa-whatsapp"></i> Gabung Sekarang
+                <i class="fas fa-arrow-right"></i>
+            </a>
+
+            <!-- Notifikasi / toast -->
+            <div id="toastMessage" class="toast-msg">
+                <i class="fas fa-check-circle"></i> Tautan disalin! Klik tombol hijau untuk gabung.
+            </div>
+            <div style="font-size: 0.7rem; text-align: center; margin-top: 0.5rem; opacity: 0.6;">
+                <i class="fas fa-shield-alt"></i> Aman & terenkripsi
+            </div>
+        </div>
+
+        <div class="developer">
+            <i class="fas fa-code"></i> developed by <a href="#" id="devLink">Payaa AI</a> 
+            <span style="margin: 0 4px">•</span> 
+            <i class="fas fa-heart" style="color:#25D366;"></i> untuk koneksi lebih dekat
+        </div>
+    </div>
+
+    <script>
+        // Konfigurasi tautan WhatsApp (sudah sesuai permintaan)
+        const WA_GROUP_URL = "https://chat.whatsapp.com/GtaPh27woHX45ChDhYye5N";
+        
+        // Elemen DOM
+        const joinBtn = document.getElementById('joinButton');
+        const copyBtn = document.getElementById('copyLinkBtn');
+        const toastMsg = document.getElementById('toastMessage');
+        const linkSpan = document.getElementById('groupLinkText');
+        const devLinkElem = document.getElementById('devLink');
+
+        // Set link teks preview
+        if(linkSpan) linkSpan.innerText = WA_GROUP_URL;
+
+        // Fungsi menampilkan toast dengan animasi hilang otomatis
+        let toastTimeout = null;
+        function showToast(message, isError = false) {
+            if(toastTimeout) clearTimeout(toastTimeout);
+            toastMsg.innerHTML = `<i class="fas ${isError ? 'fa-exclamation-triangle' : 'fa-check-circle'}"></i> ${message}`;
+            toastMsg.classList.add('show');
+            // styling opsional jika error
+            if(isError) {
+                toastMsg.style.background = "#a53f2b";
+                toastMsg.style.color = "#fff3e6";
+            } else {
+                toastMsg.style.background = "#1e2f2a";
+                toastMsg.style.color = "#e0ffe8";
+            }
+            toastTimeout = setTimeout(() => {
+                toastMsg.classList.remove('show');
+                // reset style
+                toastMsg.style.background = "#1e2f2a";
+                toastMsg.style.color = "#e0ffe8";
+            }, 2800);
+        }
+
+        // Tombol copy link (menggunakan clipboard API)
+        copyBtn.addEventListener('click', async (e) => {
+            e.preventDefault();
+            try {
+                await navigator.clipboard.writeText(WA_GROUP_URL);
+                showToast("Tautan grup berhasil disalin! 🎉 Klik tombol hijau untuk gabung.");
+                // efek animasi kecil pada tombol copy
+                copyBtn.style.transform = "scale(0.96)";
+                setTimeout(() => { copyBtn.style.transform = ""; }, 150);
+            } catch (err) {
+                // fallback untuk beberapa browser lawas
+                const textarea = document.createElement('textarea');
+                textarea.value = WA_GROUP_URL;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                showToast("✅ Tautan disalin (manual). Klik tombol gabung!", false);
+            }
+        });
+
+        // Efek tambahan saat tombol gabung di-klik: memberikan feedback animasi sebelum redirect (tapi tidak mengganggu redirect)
+        joinBtn.addEventListener('click', (e) => {
+            // Kita tidak mencegah default, hanya menambahkan animasi singkat dan pesan
+            // Tampilkan toast ringan agar user tahu diarahkan
+            showToast("Mengarahkan ke WhatsApp... 🚀", false);
+            // Animasi micro pada tombol
+            joinBtn.style.transform = "scale(0.98)";
+            setTimeout(() => {
+                joinBtn.style.transform = "";
+            }, 200);
+            // Delay kecil untuk efek visual (tidak mengganggu)
+            // browser akan tetap membuka link karena href sudah ada
+        });
+
+        // Membuat background bubble dinamis supaya unik
+        function createBubbles() {
+            const bubbleContainer = document.getElementById('bubbleContainer');
+            const bubbleCount = 35; 
+            for (let i = 0; i < bubbleCount; i++) {
+                const bubble = document.createElement('div');
+                bubble.classList.add('bubble');
+                const size = Math.random() * 100 + 20; // 20px - 120px
+                bubble.style.width = `${size}px`;
+                bubble.style.height = `${size}px`;
+                bubble.style.left = `${Math.random() * 100}%`;
+                bubble.style.animationDuration = `${Math.random() * 12 + 8}s`; // 8s - 20s
+                bubble.style.animationDelay = `${Math.random() * 15}s`;
+                bubble.style.background = `rgba(255, 255, 255, ${Math.random() * 0.12 + 0.04})`;
+                bubble.style.backdropFilter = `blur(${Math.random() * 2 + 1}px)`;
+                bubbleContainer.appendChild(bubble);
+            }
+        }
+        createBubbles();
+
+        // tambahan: validasi link untuk memastikan tombol mengarah ke URL yang benar jika ada modifikasi (sebagai fallback)
+        // event prevent klik kanan / copy protect? Tidak perlu, agar user nyaman
+        // Efek hover developer tambahan: animasi kecil
+        if(devLinkElem) {
+            devLinkElem.addEventListener('click', (e) => {
+                e.preventDefault();
+                showToast("💙 Payaa AI — Memberi kode dengan cinta untuk koneksi terbaik", false);
+            });
+        }
+
+        // menambahkan efek ripple manual jika tombol diklik(gunakan class saja)
+        // menambahkan fitur aksesibilitas: menginformasikan bahwa grup valid
+        console.log("✨ Link Group WhatsApp siap digunakan | Payaa AI ✨");
+
+        // optional: Mencegah error pada iOS (sudah aman)
+        // Deteksi jika user menekan tombol 'enter' pada card? tidak perlu.
+        
+        // mini animasi pada group badge berkedip lembut
+        const badgeIcon = document.querySelector('.group-badge i');
+        if(badgeIcon) {
+            setInterval(() => {
+                badgeIcon.style.transform = "scale(1.05)";
+                setTimeout(() => {
+                    badgeIcon.style.transform = "scale(1)";
+                }, 400);
+            }, 3000);
+        }
+
+        // Tambahan animasi pada saat halaman dimuat - fallback animasi loading smooth
+        window.addEventListener('load', () => {
+            // subtle effect: Terima kasih sudah menggunakan
+            setTimeout(() => {
+                const devSpan = document.querySelector('.developer');
+                if(devSpan) {
+                    devSpan.style.transition = "all 0.3s";
+                }
+            }, 500);
+        });
+    </script>
+</body>
+</html>
