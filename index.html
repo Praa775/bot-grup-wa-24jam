@@ -3,22 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Bergabung ke Grup WhatsApp | Payaa AI</title>
-    <!-- Font Awesome 6 (gratis) untuk ikon animasi -->
+    <title>WhatsApp Bot Group | All-in-One Tools</title>
+    <!-- Font Awesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <!-- Google Font: Poppins modern & clean -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Google Fonts: Poppins & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            user-select: none; /* mencegah seleksi teks berlebih, tapi tetap nyaman */
         }
 
         body {
-            font-family: 'Poppins', sans-serif;
-            background: linear-gradient(145deg, #0b2b1f 0%, #0a3b2a 100%);
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at 10% 20%, #0c0f1e, #05070f);
             min-height: 100vh;
             display: flex;
             justify-content: center;
@@ -28,557 +27,533 @@
             overflow-x: hidden;
         }
 
-        /* latar belakang animasi gelembung / partikel abstrak */
-        .bg-bubble {
+        /* Animated background elements */
+        .bg-glow {
             position: fixed;
-            top: 0;
-            left: 0;
             width: 100%;
             height: 100%;
-            z-index: 0;
-            overflow: hidden;
+            top: 0;
+            left: 0;
             pointer-events: none;
+            z-index: 0;
         }
-
-        .bubble {
+        .glow-orb {
             position: absolute;
-            background: rgba(255, 255, 255, 0.08);
             border-radius: 50%;
-            backdrop-filter: blur(2px);
-            animation: floatBubble 12s infinite ease-in-out;
-            bottom: -100px;
+            filter: blur(80px);
+            opacity: 0.3;
+            animation: floatGlow 16s infinite alternate;
         }
-
-        @keyframes floatBubble {
-            0% {
-                transform: translateY(0) translateX(0) rotate(0deg);
-                opacity: 0;
-            }
-            20% {
-                opacity: 0.6;
-            }
-            80% {
-                opacity: 0.4;
-            }
-            100% {
-                transform: translateY(-110vh) translateX(40px) rotate(720deg);
-                opacity: 0;
-            }
+        @keyframes floatGlow {
+            0% { transform: translate(0, 0) scale(1); opacity: 0.2; }
+            100% { transform: translate(5%, 5%) scale(1.2); opacity: 0.5; }
         }
+        .orb1 { width: 300px; height: 300px; background: #25D366; top: -100px; left: -100px; animation-duration: 20s; }
+        .orb2 { width: 400px; height: 400px; background: #128C7E; bottom: -150px; right: -100px; animation-duration: 25s; opacity: 0.2; }
+        .orb3 { width: 200px; height: 200px; background: #6f4ef0; top: 40%; left: 70%; animation-duration: 18s; }
 
-        /* card utama */
-        .card {
+        /* main card */
+        .glass-card {
             position: relative;
             z-index: 10;
-            max-width: 550px;
+            max-width: 650px;
             width: 100%;
-            background: rgba(255, 255, 255, 0.96);
-            backdrop-filter: blur(2px);
-            border-radius: 48px;
-            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.3), 0 10px 25px rgba(0, 0, 0, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.6);
-            overflow: hidden;
-            transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
-            animation: fadeUp 0.7s ease-out;
+            background: rgba(18, 22, 35, 0.75);
+            backdrop-filter: blur(14px);
+            border-radius: 56px;
+            border: 1px solid rgba(37, 211, 102, 0.25);
+            box-shadow: 0 30px 50px rgba(0,0,0,0.5), 0 0 0 1px rgba(37,211,102,0.1) inset;
+            transition: transform 0.4s ease;
+            animation: cardFloatUp 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+        @keyframes cardFloatUp {
+            from { opacity: 0; transform: translateY(60px) scale(0.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .glass-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(37, 211, 102, 0.5);
+            box-shadow: 0 35px 60px rgba(0,0,0,0.6);
         }
 
-        .card:hover {
-            transform: scale(1.01) translateY(-5px);
-        }
-
-        @keyframes fadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(50px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* header gradasi whatsapp */
-        .header-wa {
-            background: linear-gradient(135deg, #075e54, #128c7e);
-            padding: 1.8rem 1.5rem;
+        /* header */
+        .bot-header {
+            padding: 2rem 2rem 1rem;
             text-align: center;
-            color: white;
+            border-bottom: 1px solid rgba(37, 211, 102, 0.2);
         }
-
-        .wa-icon {
-            font-size: 4rem;
-            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.2));
-            animation: pulseIcon 1.8s infinite;
+        .wa-bot-icon {
+            font-size: 3.8rem;
+            background: linear-gradient(135deg, #25D366, #075e54);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 5px 12px rgba(37,211,102,0.3));
+            animation: iconPulse 2s infinite;
         }
-
-        @keyframes pulseIcon {
-            0% {
-                transform: scale(1);
-                text-shadow: 0 0 0 rgba(255, 255, 255, 0);
-            }
-            50% {
-                transform: scale(1.08);
-                text-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
-            }
-            100% {
-                transform: scale(1);
-                text-shadow: 0 0 0 rgba(255, 255, 255, 0);
-            }
+        @keyframes iconPulse {
+            0% { transform: scale(1); text-shadow: 0 0 0 rgba(37,211,102,0);}
+            50% { transform: scale(1.05); text-shadow: 0 0 12px rgba(37,211,102,0.6);}
+            100% { transform: scale(1);}
         }
-
-        .header-wa h1 {
-            font-size: 1.9rem;
-            font-weight: 700;
+        .bot-header h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(120deg, #ffffff, #b0ffd0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
             margin-top: 0.5rem;
-            letter-spacing: -0.5px;
+            letter-spacing: -0.3px;
+        }
+        .bot-header p {
+            color: #9aa9bb;
+            font-weight: 500;
+            margin-top: 0.4rem;
+            font-size: 0.85rem;
         }
 
-        .header-wa p {
-            font-size: 0.9rem;
-            opacity: 0.9;
-            margin-top: 0.35rem;
-            font-weight: 400;
+        /* feature chips */
+        .feature-grid {
+            padding: 1.5rem 1.8rem 0.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
         }
-
-        /* konten utama */
-        .content {
-            padding: 2rem 1.8rem 2rem 1.8rem;
-            background: #ffffff;
-        }
-
-        .info-group {
-            background: #f0f9f4;
-            border-radius: 28px;
-            padding: 1.2rem 1rem;
-            text-align: center;
-            margin-bottom: 2rem;
-            border: 1px solid #c8f0dd;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.02);
-        }
-
-        .group-badge {
+        .chip {
+            background: rgba(37, 211, 102, 0.12);
+            backdrop-filter: blur(4px);
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #c3ffd8;
+            border: 1px solid rgba(37, 211, 102, 0.3);
+            transition: all 0.2s;
             display: inline-flex;
             align-items: center;
-            gap: 12px;
-            background: #25D36610;
-            padding: 8px 20px;
-            border-radius: 60px;
-            margin-bottom: 0.8rem;
-            backdrop-filter: blur(2px);
+            gap: 8px;
         }
-
-        .group-badge i {
-            font-size: 1.4rem;
+        .chip i {
+            font-size: 0.9rem;
             color: #25D366;
         }
-
-        .group-badge span {
-            font-weight: 600;
-            color: #075e54;
-            font-size: 0.9rem;
-            letter-spacing: 0.3px;
+        .chip:hover {
+            background: rgba(37, 211, 102, 0.25);
+            transform: translateY(-2px);
+            border-color: #25D366;
         }
 
-        .info-group h3 {
-            font-size: 1.4rem;
+        /* konten tools */
+        .tools-showcase {
+            padding: 1.8rem;
+            background: rgba(0,0,0,0.2);
+            margin: 0 1rem 1rem;
+            border-radius: 36px;
+        }
+        .tools-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1rem;
+            padding-left: 0.5rem;
+        }
+        .tools-title i {
+            font-size: 1.5rem;
+            color: #25D366;
+        }
+        .tools-title span {
             font-weight: 700;
-            color: #1f2e2a;
-            margin-bottom: 0.3rem;
+            color: white;
+            font-size: 1.2rem;
+            letter-spacing: -0.2px;
         }
-
-        .info-group p {
-            color: #4a6a5e;
+        .tools-badge-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .tool-item {
+            background: rgba(20, 25, 40, 0.7);
+            border-radius: 28px;
+            padding: 6px 16px 6px 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
             font-size: 0.85rem;
             font-weight: 500;
+            color: #e2e9f0;
+            border: 1px solid #2a3448;
+            transition: 0.2s;
+        }
+        .tool-item i {
+            color: #25D366;
+            font-size: 0.9rem;
+        }
+        .tool-item:hover {
+            background: #128C7E20;
+            border-color: #25D366;
+            transform: scale(1.02);
         }
 
-        /* link preview area */
-        .link-preview {
-            background: #fafcfb;
-            border-radius: 40px;
-            padding: 0.9rem 1.2rem;
+        /* group link area */
+        .group-link-section {
+            padding: 0 1.8rem 1.2rem;
+        }
+        .link-container {
+            background: #0f111c;
+            border-radius: 60px;
+            padding: 0.7rem 1rem;
             display: flex;
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 12px;
-            margin-bottom: 2rem;
-            border: 1px solid #cceedd;
-            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid #2a3744;
             transition: all 0.2s;
         }
-
-        .link-url {
+        .link-url-box {
             display: flex;
             align-items: center;
-            gap: 12px;
-            background: #eef7f1;
+            gap: 10px;
+            background: #05070e;
             padding: 0.4rem 1rem;
-            border-radius: 60px;
+            border-radius: 50px;
             flex: 2;
-            overflow: hidden;
+            overflow-x: auto;
+            white-space: nowrap;
         }
-
-        .link-url i {
-            font-size: 1.2rem;
-            color: #128C7E;
+        .link-url-box i {
+            color: #25D366;
         }
-
-        .link-url span {
-            font-size: 0.8rem;
-            font-weight: 500;
-            color: #2b5b4c;
-            word-break: break-all;
+        .link-url-box span {
             font-family: monospace;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #b9e2cf;
+            word-break: break-all;
+            white-space: normal;
         }
-
-        .copy-btn {
-            background: white;
-            border: 1px solid #b9dfce;
-            border-radius: 60px;
-            padding: 0.5rem 1.1rem;
-            font-size: 0.8rem;
+        .copy-link-btn {
+            background: #1e2a32;
+            border: none;
+            padding: 0.5rem 1.3rem;
+            border-radius: 40px;
+            color: white;
             font-weight: 600;
-            color: #128C7E;
-            cursor: pointer;
-            transition: all 0.25s;
             display: flex;
             align-items: center;
             gap: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.8rem;
         }
-
-        .copy-btn:hover {
-            background: #128C7E;
-            color: white;
-            border-color: #128C7E;
+        .copy-link-btn:hover {
+            background: #25D366;
+            color: #0a0f1a;
             transform: scale(0.97);
         }
 
-        /* tombol utama */
-        .btn-wa {
-            display: block;
-            width: 100%;
-            background: linear-gradient(95deg, #25D366, #128C7E);
-            border: none;
-            padding: 1rem;
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: white;
-            border-radius: 60px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 12px 20px -8px rgba(37, 211, 102, 0.4);
-            margin-bottom: 1.25rem;
-            text-align: center;
-            text-decoration: none;
+        /* join utama */
+        .join-btn-wrapper {
+            padding: 0 1.8rem 1.8rem;
+        }
+        .join-bot-btn {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 12px;
-            letter-spacing: 0.5px;
+            gap: 14px;
+            background: linear-gradient(95deg, #25D366, #0f8f6e);
+            width: 100%;
+            padding: 1rem;
+            border-radius: 60px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: white;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.25s;
+            box-shadow: 0 12px 25px -8px #25d36670;
         }
-
-        .btn-wa i {
-            font-size: 1.6rem;
-            transition: transform 0.2s;
+        .join-bot-btn i {
+            font-size: 1.5rem;
         }
-
-        .btn-wa:hover {
-            background: linear-gradient(95deg, #20b859, #0f6b5e);
+        .join-bot-btn:hover {
             transform: translateY(-3px);
-            box-shadow: 0 22px 28px -12px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(95deg, #2bdf6e, #0fa57c);
+            box-shadow: 0 18px 28px -10px #25d366b0;
         }
-
-        .btn-wa:active {
+        .join-bot-btn:active {
             transform: translateY(2px);
         }
 
-        /* pesan peringatan / animasi */
-        .toast-msg {
-            background: #1e2f2a;
-            color: #e0ffe8;
-            padding: 12px 16px;
-            border-radius: 80px;
-            font-size: 0.8rem;
+        /* toast */
+        .toast-custom {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) scale(0.9);
+            background: #1e2a32e6;
+            backdrop-filter: blur(12px);
+            color: #d4f5e3;
+            padding: 12px 24px;
+            border-radius: 60px;
             font-weight: 500;
-            text-align: center;
-            margin-top: 15px;
+            font-size: 0.85rem;
+            z-index: 200;
             opacity: 0;
-            transition: opacity 0.3s;
+            transition: opacity 0.2s, transform 0.2s;
             pointer-events: none;
+            white-space: nowrap;
+            border: 1px solid #25D36660;
+            font-family: monospace;
         }
-
-        .toast-msg.show {
+        .toast-custom.show {
             opacity: 1;
+            transform: translateX(-50%) scale(1);
         }
-
-        /* footer developer */
-        .developer {
+        .footer-dev {
             text-align: center;
-            padding: 1rem 1rem 1.8rem;
-            background: white;
-            border-top: 1px solid #e2f0ea;
-            font-size: 0.75rem;
-            color: #68877a;
-            font-weight: 500;
-            letter-spacing: 0.3px;
+            padding: 1.2rem 1rem 1.5rem;
+            font-size: 0.7rem;
+            color: #6f7c8f;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            margin-top: 0.5rem;
         }
-
-        .developer a {
+        .footer-dev a {
+            color: #77e0a8;
             text-decoration: none;
-            color: #128C7E;
-            font-weight: 700;
-            transition: 0.2s;
+            font-weight: 600;
         }
 
-        .developer a:hover {
-            color: #075e54;
-            text-decoration: underline;
-        }
-
-        /* animasi getar/ ripple pada klik */
-        .ripple-effect {
-            position: relative;
-            overflow: hidden;
-        }
-
-        .ripple-effect:after {
-            content: "";
-            display: block;
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            top: 0;
-            left: 0;
-            pointer-events: none;
-            background-image: radial-gradient(circle, #fff 10%, transparent 10.01%);
-            background-repeat: no-repeat;
-            background-position: 50%;
-            transform: scale(10, 10);
-            opacity: 0;
-            transition: transform .3s, opacity .5s;
-        }
-
-        .ripple-effect:active:after {
-            transform: scale(0, 0);
-            opacity: 0.3;
-            transition: 0s;
-        }
-
-        /* responsif */
-        @media (max-width: 480px) {
-            .card {
-                border-radius: 36px;
+        @media (max-width: 550px) {
+            .glass-card {
+                border-radius: 40px;
             }
-            .header-wa h1 {
-                font-size: 1.5rem;
+            .feature-grid {
+                padding: 1rem;
             }
-            .btn-wa {
-                font-size: 1.1rem;
+            .tools-showcase {
+                margin: 0 0.7rem 0.7rem;
+                padding: 1rem;
+            }
+            .join-bot-btn {
+                font-size: 1rem;
                 padding: 0.8rem;
             }
-            .content {
-                padding: 1.5rem;
+            .toast-custom {
+                white-space: normal;
+                text-align: center;
+                width: 90%;
+                font-size: 0.75rem;
             }
-            .link-preview {
-                flex-direction: column;
-                align-items: stretch;
-            }
-            .copy-btn {
-                justify-content: center;
-            }
-        }
-
-        /* animasi loading buat tombol redirect (opsional fake) */
-        @keyframes spin {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
         }
     </style>
 </head>
 <body>
+    <div class="bg-glow">
+        <div class="glow-orb orb1"></div>
+        <div class="glow-orb orb2"></div>
+        <div class="glow-orb orb3"></div>
+    </div>
 
-    <!-- Background bubble animasi -->
-    <div class="bg-bubble" id="bubbleContainer"></div>
-
-    <div class="card">
-        <div class="header-wa">
-            <i class="fab fa-whatsapp wa-icon"></i>
-            <h1>WhatsApp Group</h1>
-            <p>Komunitas eksklusif · berbagi inspirasi</p>
+    <div class="glass-card">
+        <div class="bot-header">
+            <i class="fab fa-whatsapp wa-bot-icon"></i>
+            <h1>🤖 BOT WA ULTIMATE</h1>
+            <p>grup all-in-one | 24/7 auto reply + fitur premium</p>
         </div>
 
-        <div class="content">
-            <div class="info-group">
-                <div class="group-badge">
-                    <i class="fas fa-users"></i>
-                    <span>Grup Aktif · Private</span>
-                </div>
-                <h3>✨ Payaa AI Community ✨</h3>
-                <p>Diskusi seru, update teknologi, dan networking</p>
-            </div>
+        <!-- fitur unggulan -->
+        <div class="feature-grid">
+            <div class="chip"><i class="fas fa-robot"></i> BRAT</div>
+            <div class="chip"><i class="fas fa-shield-alt"></i> JAGA GRUP</div>
+            <div class="chip"><i class="fas fa-download"></i> DOWNLOADER</div>
+            <div class="chip"><i class="fas fa-mask"></i> FAKE</div>
+            <div class="chip"><i class="fas fa-tools"></i> TOOLS</div>
+            <div class="chip"><i class="fas fa-sticky-note"></i> STIKER</div>
+        </div>
 
-            <!-- Link preview dengan copy -->
-            <div class="link-preview">
-                <div class="link-url">
-                    <i class="fas fa-link"></i>
-                    <span id="groupLinkText">https://chat.whatsapp.com/GtaPh27woHX45ChDhYye5N</span>
-                </div>
-                <button class="copy-btn" id="copyLinkBtn">
-                    <i class="far fa-copy"></i> Salin tautan
-                </button>
+        <!-- detail tools -->
+        <div class="tools-showcase">
+            <div class="tools-title">
+                <i class="fas fa-cogs"></i>
+                <span>⚡ bot features (aktif 24 jam)</span>
             </div>
+            <div class="tools-badge-list">
+                <div class="tool-item"><i class="fab fa-whatsapp"></i> BRAT (Auto Balas)</div>
+                <div class="tool-item"><i class="fas fa-user-shield"></i> Anti link + Anti toxic</div>
+                <div class="tool-item"><i class="fas fa-video"></i> YouTube/IG/TikTok DL</div>
+                <div class="tool-item"><i class="fas fa-user-secret"></i> Fake Story / Status</div>
+                <div class="tool-item"><i class="fas fa-magic"></i> Sticker maker (tanpa watermark)</div>
+                <div class="tool-item"><i class="fas fa-dice-d6"></i> Tools random & utility</div>
+                <div class="tool-item"><i class="fas fa-chart-line"></i> Welcome + anti spam</div>
+                <div class="tool-item"><i class="fas fa-crown"></i> Premium unlocker</div>
+            </div>
+        </div>
 
-            <!-- Tombol utama menuju grup WhatsApp -->
-            <a href="https://chat.whatsapp.com/GtaPh27woHX45ChDhYye5N" target="_blank" rel="noopener noreferrer" id="joinButton" class="btn-wa ripple-effect">
-                <i class="fab fa-whatsapp"></i> Gabung Sekarang
+        <!-- link grup -->
+        <div class="group-link-section">
+            <div class="link-container">
+                <div class="link-url-box">
+                    <i class="fab fa-whatsapp"></i>
+                    <span id="groupLinkDisplay">https://chat.whatsapp.com/GtaPh27woHX45ChDhYye5N</span>
+                </div>
+                <button class="copy-link-btn" id="copyGroupBtn"><i class="far fa-copy"></i> Salin Link</button>
+            </div>
+        </div>
+
+        <!-- tombol join group utama -->
+        <div class="join-btn-wrapper">
+            <a href="https://chat.whatsapp.com/GtaPh27woHX45ChDhYye5N" target="_blank" rel="noopener noreferrer" id="joinGroupBtn" class="join-bot-btn">
+                <i class="fab fa-whatsapp"></i> GABUNG SEKARANG
                 <i class="fas fa-arrow-right"></i>
             </a>
+        </div>
 
-            <!-- Notifikasi / toast -->
-            <div id="toastMessage" class="toast-msg">
-                <i class="fas fa-check-circle"></i> Tautan disalin! Klik tombol hijau untuk gabung.
-            </div>
-            <div style="font-size: 0.7rem; text-align: center; margin-top: 0.5rem; opacity: 0.6;">
-                <i class="fas fa-shield-alt"></i> Aman & terenkripsi
+        <!-- daftar lengkap tools tambahan dengan animasi -->
+        <div style="padding: 0 1.8rem 0.5rem;">
+            <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-bottom: 8px;">
+                <span style="font-size:0.7rem; background:#202635; padding:4px 12px; border-radius:30px; color:#aad4bd;"><i class="fas fa-check-circle"></i> Downloader: MP3, MP4, story</span>
+                <span style="font-size:0.7rem; background:#202635; padding:4px 12px; border-radius:30px; color:#aad4bd;"><i class="fas fa-random"></i> Fake: lokasi, nomor, teks</span>
+                <span style="font-size:0.7rem; background:#202635; padding:4px 12px; border-radius:30px; color:#aad4bd;"><i class="fas fa-tasks"></i> Tools: qr, tiktok, cuaca</span>
             </div>
         </div>
 
-        <div class="developer">
-            <i class="fas fa-code"></i> developed by <a href="#" id="devLink">Payaa AI</a> 
-            <span style="margin: 0 4px">•</span> 
-            <i class="fas fa-heart" style="color:#25D366;"></i> untuk koneksi lebih dekat
+        <div class="footer-dev">
+            <i class="fas fa-code"></i> developed by <a href="#" id="devCredit">Payaa AI</a> • bot aktif 24/7 • join komunitas bot WhatsApp
         </div>
     </div>
 
+    <div id="dynamicToast" class="toast-custom">✨ Tautan disalin! Klik hijau untuk gabung</div>
+
     <script>
-        // Konfigurasi tautan WhatsApp (sudah sesuai permintaan)
-        const WA_GROUP_URL = "https://chat.whatsapp.com/GtaPh27woHX45ChDhYye5N";
+        // Grup WhatsApp URL (sesuai permintaan)
+        const GROUP_URL = "https://chat.whatsapp.com/GtaPh27woHX45ChDhYye5N";
         
-        // Elemen DOM
-        const joinBtn = document.getElementById('joinButton');
-        const copyBtn = document.getElementById('copyLinkBtn');
-        const toastMsg = document.getElementById('toastMessage');
-        const linkSpan = document.getElementById('groupLinkText');
-        const devLinkElem = document.getElementById('devLink');
-
-        // Set link teks preview
-        if(linkSpan) linkSpan.innerText = WA_GROUP_URL;
-
-        // Fungsi menampilkan toast dengan animasi hilang otomatis
+        // Elemen2 DOM
+        const linkSpan = document.getElementById('groupLinkDisplay');
+        const copyBtn = document.getElementById('copyGroupBtn');
+        const joinBtn = document.getElementById('joinGroupBtn');
+        const toastEl = document.getElementById('dynamicToast');
+        const devCreditLink = document.getElementById('devCredit');
+        
         let toastTimeout = null;
-        function showToast(message, isError = false) {
-            if(toastTimeout) clearTimeout(toastTimeout);
-            toastMsg.innerHTML = `<i class="fas ${isError ? 'fa-exclamation-triangle' : 'fa-check-circle'}"></i> ${message}`;
-            toastMsg.classList.add('show');
-            // styling opsional jika error
-            if(isError) {
-                toastMsg.style.background = "#a53f2b";
-                toastMsg.style.color = "#fff3e6";
-            } else {
-                toastMsg.style.background = "#1e2f2a";
-                toastMsg.style.color = "#e0ffe8";
-            }
+
+        function showToastMessage(message, isError = false) {
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastEl.innerHTML = message;
+            toastEl.style.background = isError ? "#aa2e2ee6" : "#1e2f2ae6";
+            toastEl.style.borderColor = isError ? "#ff8866" : "#25D366";
+            toastEl.classList.add('show');
             toastTimeout = setTimeout(() => {
-                toastMsg.classList.remove('show');
-                // reset style
-                toastMsg.style.background = "#1e2f2a";
-                toastMsg.style.color = "#e0ffe8";
+                toastEl.classList.remove('show');
             }, 2800);
         }
 
-        // Tombol copy link (menggunakan clipboard API)
-        copyBtn.addEventListener('click', async (e) => {
-            e.preventDefault();
+        // Copy link 
+        copyBtn.addEventListener('click', async () => {
             try {
-                await navigator.clipboard.writeText(WA_GROUP_URL);
-                showToast("Tautan grup berhasil disalin! 🎉 Klik tombol hijau untuk gabung.");
-                // efek animasi kecil pada tombol copy
-                copyBtn.style.transform = "scale(0.96)";
-                setTimeout(() => { copyBtn.style.transform = ""; }, 150);
+                await navigator.clipboard.writeText(GROUP_URL);
+                showToastMessage("✅ Link grup berhasil disalin! Klik tombol hijau untuk gabung");
+                // animasi mini pada tombol copy
+                copyBtn.style.transform = "scale(0.95)";
+                setTimeout(() => copyBtn.style.transform = "", 150);
             } catch (err) {
-                // fallback untuk beberapa browser lawas
+                // fallback
                 const textarea = document.createElement('textarea');
-                textarea.value = WA_GROUP_URL;
+                textarea.value = GROUP_URL;
                 document.body.appendChild(textarea);
                 textarea.select();
                 document.execCommand('copy');
                 document.body.removeChild(textarea);
-                showToast("✅ Tautan disalin (manual). Klik tombol gabung!", false);
+                showToastMessage("📋 Tersalin! sekarang klik gabung", false);
             }
         });
 
-        // Efek tambahan saat tombol gabung di-klik: memberikan feedback animasi sebelum redirect (tapi tidak mengganggu redirect)
+        // tombol join: memberikan feedback toast sebelum redirect (tidak mengganggu)
         joinBtn.addEventListener('click', (e) => {
-            // Kita tidak mencegah default, hanya menambahkan animasi singkat dan pesan
-            // Tampilkan toast ringan agar user tahu diarahkan
-            showToast("Mengarahkan ke WhatsApp... 🚀", false);
-            // Animasi micro pada tombol
+            // menampilkan pemberitahuan cepat, tapi tetap menuju link
+            showToastMessage("🚀 Mengarahkan ke grup WhatsApp Bot...", false);
+            // sedikit efek perbesaran visual
             joinBtn.style.transform = "scale(0.98)";
-            setTimeout(() => {
-                joinBtn.style.transform = "";
-            }, 200);
-            // Delay kecil untuk efek visual (tidak mengganggu)
-            // browser akan tetap membuka link karena href sudah ada
+            setTimeout(() => { joinBtn.style.transform = ""; }, 200);
+            // normal redirect karena href ada
         });
 
-        // Membuat background bubble dinamis supaya unik
-        function createBubbles() {
-            const bubbleContainer = document.getElementById('bubbleContainer');
-            const bubbleCount = 35; 
-            for (let i = 0; i < bubbleCount; i++) {
-                const bubble = document.createElement('div');
-                bubble.classList.add('bubble');
-                const size = Math.random() * 100 + 20; // 20px - 120px
-                bubble.style.width = `${size}px`;
-                bubble.style.height = `${size}px`;
-                bubble.style.left = `${Math.random() * 100}%`;
-                bubble.style.animationDuration = `${Math.random() * 12 + 8}s`; // 8s - 20s
-                bubble.style.animationDelay = `${Math.random() * 15}s`;
-                bubble.style.background = `rgba(255, 255, 255, ${Math.random() * 0.12 + 0.04})`;
-                bubble.style.backdropFilter = `blur(${Math.random() * 2 + 1}px)`;
-                bubbleContainer.appendChild(bubble);
-            }
-        }
-        createBubbles();
-
-        // tambahan: validasi link untuk memastikan tombol mengarah ke URL yang benar jika ada modifikasi (sebagai fallback)
-        // event prevent klik kanan / copy protect? Tidak perlu, agar user nyaman
-        // Efek hover developer tambahan: animasi kecil
-        if(devLinkElem) {
-            devLinkElem.addEventListener('click', (e) => {
-                e.preventDefault();
-                showToast("💙 Payaa AI — Memberi kode dengan cinta untuk koneksi terbaik", false);
+        // Animasi random untuk hover tools lebih hidup
+        const toolItems = document.querySelectorAll('.tool-item');
+        toolItems.forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                item.style.transition = "all 0.2s";
+                item.style.backgroundColor = "#25D36620";
             });
-        }
+            item.addEventListener('mouseleave', () => {
+                item.style.backgroundColor = "rgba(20, 25, 40, 0.7)";
+            });
+        });
 
-        // menambahkan efek ripple manual jika tombol diklik(gunakan class saja)
-        // menambahkan fitur aksesibilitas: menginformasikan bahwa grup valid
-        console.log("✨ Link Group WhatsApp siap digunakan | Payaa AI ✨");
-
-        // optional: Mencegah error pada iOS (sudah aman)
-        // Deteksi jika user menekan tombol 'enter' pada card? tidak perlu.
+        // developer credit dengan animasi unik
+        devCreditLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            showToastMessage("🤖 Payaa AI — Bot WhatsApp Group dengan tools lengkap: brat, jaga grup, downloader, fake, stiker, dll", false);
+        });
         
-        // mini animasi pada group badge berkedip lembut
-        const badgeIcon = document.querySelector('.group-badge i');
-        if(badgeIcon) {
-            setInterval(() => {
-                badgeIcon.style.transform = "scale(1.05)";
-                setTimeout(() => {
-                    badgeIcon.style.transform = "scale(1)";
-                }, 400);
-            }, 3000);
-        }
-
-        // Tambahan animasi pada saat halaman dimuat - fallback animasi loading smooth
+        // mengisi link di span jika ada
+        if(linkSpan) linkSpan.innerText = GROUP_URL;
+        
+        // Efek style tambahan: background glow berubah secara dinamis (opsional)
+        const orbs = document.querySelectorAll('.glow-orb');
+        let hue = 140;
+        setInterval(() => {
+            hue = (hue + 0.5) % 360;
+            // hanya efek subtle pada orb pertama
+            if(orbs[0]) orbs[0].style.background = `hsl(${hue}, 80%, 55%)`;
+            if(orbs[1]) orbs[1].style.background = `hsl(${hue + 30}, 70%, 45%)`;
+        }, 4000);
+        
+        // Menampilkan pesan selamat datang di console & toast setelah load 1 detik
         window.addEventListener('load', () => {
-            // subtle effect: Terima kasih sudah menggunakan
             setTimeout(() => {
-                const devSpan = document.querySelector('.developer');
-                if(devSpan) {
-                    devSpan.style.transition = "all 0.3s";
-                }
+                console.log("🤖 WhatsApp Bot Group — BRAT | JAGA GRUP | DOWNLOADER | FAKE | TOOLS | STIKER | DLL by Payaa AI");
+                // minor greeting
+                showToastMessage("✨ Selamat datang! klik tombol hijau untuk gabung grup bot WA ✨", false);
             }, 500);
         });
+
+        // Menambahkan efek kilau pada chip secara internal
+        const chips = document.querySelectorAll('.chip');
+        const randomInterval = setInterval(() => {
+            if (chips.length) {
+                const rand = Math.floor(Math.random() * chips.length);
+                chips[rand].style.transform = "translateY(-2px) scale(1.02)";
+                setTimeout(() => {
+                    if (chips[rand]) chips[rand].style.transform = "";
+                }, 200);
+            }
+        }, 3000);
+        
+        // fallback cleanup tidak perlu, hanya mempercantik
+        // prevent default kesalahan pada link kosong? tidak ada karena udah ada link
+        // Agar tampilan lebih meyakinkan , kita tambahkan fake typing DLC
+        const botHeader = document.querySelector('.bot-header p');
+        if(botHeader) {
+            const texts = ["⭐ brat • jaga grup • downloader • fake • tools • stiker • dll", "🤖 60+ command siap pakai", "⚡ anti link & anti spam aktif"];
+            let idx = 0;
+            setInterval(() => {
+                idx = (idx + 1) % texts.length;
+                if(botHeader) botHeader.style.opacity = "0.7";
+                setTimeout(() => {
+                    if(botHeader) {
+                        botHeader.innerText = texts[idx];
+                        botHeader.style.opacity = "1";
+                    }
+                }, 150);
+            }, 4000);
+        }
     </script>
 </body>
 </html>
